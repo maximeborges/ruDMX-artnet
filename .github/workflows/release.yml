@@ -52,6 +52,10 @@ jobs:
       - name: Build
         run: cargo build --release --target ${{ matrix.target }}
 
+      - name: Strip binary (Windows)
+        if: matrix.os == 'windows-latest'
+        run: strip target/${{ matrix.target }}/release/rudmx-artnet.exe
+
       - name: Package (Linux / macOS)
         if: matrix.os != 'windows-latest'
         run: tar -czf ${{ matrix.artifact }} -C target/${{ matrix.target }}/release rudmx-artnet
